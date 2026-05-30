@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Egypt Governorates Operations Dashboard</title>
+
+    <script type="module" src="https://js.arcgis.com/5.0/"></script>
+    <link rel="stylesheet" href="https://js.arcgis.com/5.0.0/esri/themes/light/main.css" />
+
+    <script type="module" src="https://js.arcgis.com/calcite-components/3.0.3/calcite.esm.js"></script>
+    <link rel="stylesheet" href="https://js.arcgis.com/calcite-components/3.0.3/calcite.css" />
+
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <calcite-shell content-behind>
+        <calcite-navigation slot="header">
+            <calcite-navigation-logo heading-level="1" slot="logo" heading="Operations Dashboard"
+                description="Egypt Governorates Operational Issue Tracking"></calcite-navigation-logo>
+        </calcite-navigation>
+
+        <calcite-shell-panel slot="panel-start" width-scale="m">
+            
+            <calcite-panel heading="Dashboard Summary" id="dashboardPanel">
+                <div class="sidebar-content">
+                    <calcite-notice open icon="graph-bar" kind="brand">
+                        <div slot="title">Total Reported Issues</div>
+                        <div slot="message" id="totalIssuesCount">0</div>
+                    </calcite-notice>
+                    <calcite-notice open icon="view-visible" kind="info">
+                        <div slot="title">Issues in Visible Extent</div>
+                        <div slot="message" id="visibleIssuesCount">0</div>
+                    </calcite-notice>
+                </div>
+            </calcite-panel>
+
+            <calcite-panel heading="Filter Geometries">
+                <div class="sidebar-content">
+                    <calcite-label>
+                        Filter map by Issue Type
+                        <calcite-select id="issueFilter">
+                            <calcite-option value="All">All Issues</calcite-option>
+                            <calcite-option value="personal">Personal Issues</calcite-option>
+                            <calcite-option value="dangrous">Dangerous Issues</calcite-option>
+                        </calcite-select>
+                    </calcite-label>
+                </div>
+            </calcite-panel>
+
+            <calcite-panel heading="Report Local Issue">
+                <div class="sidebar-content">
+                    <calcite-label>
+                        Issue Type
+                        <calcite-select id="incidentType">
+                            <calcite-option value="personal">Personal Issue</calcite-option>
+                            <calcite-option value="dangrous">Dangerous Issue</calcite-option>
+                        </calcite-select>
+                    </calcite-label>
+
+                    <calcite-label>
+                        Description
+                        <calcite-input id="incidentDescription" placeholder="Provide incident parameters..."></calcite-input>
+                    </calcite-label>
+
+                    <calcite-button id="startReportingBtn" width="full" icon-start="pin-tear">
+                        Start Reporting Mode
+                    </calcite-button>
+
+                    <calcite-notice open kind="warning" id="statusNotice">
+                        <div slot="message" id="output">
+                            Select issue parameters and click button to start reporting mode.
+                        </div>
+                    </calcite-notice>
+                </div>
+            </calcite-panel>
+        </calcite-shell-panel>
+
+        <arcgis-map id="viewDiv" basemap="gray-vector">
+            <arcgis-zoom slot="top-start"></arcgis-zoom>
+            <arcgis-basemap-toggle slot="bottom-start"></arcgis-basemap-toggle>
+            
+            <arcgis-search slot="top-right" id="searchWidget"></arcgis-search>
+            <arcgis-layer-list slot="top-right"></arcgis-layer-list>
+            <arcgis-legend slot="bottom-right"></arcgis-legend>
+        </arcgis-map>
+
+    </calcite-shell>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
